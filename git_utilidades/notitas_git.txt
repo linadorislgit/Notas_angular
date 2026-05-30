@@ -10,6 +10,7 @@ cd Notas_angular
 -- cambiar de rama
 git switch branch/Doris
 
+
 -- ver ramas locales
 git branch
 
@@ -18,3 +19,21 @@ git fetch
 
 -- bajar ultimos cambios
 git pull
+
+-- combinar ramas ojo los cambios quedaran en la rama donde me posicione
+1. actualizar rama destino y origen
+    git fetch, git pull 
+2. posicionarte en rama destino
+   git switch rama destino
+3.- Combinar ramas
+   git merge ramafuente
+
+ -- para conocer los cambios en la rama 
+   git status
+
+-- para guardar cambios a lo que se ha realizado
+   git add  <file>  o git add .   (tomara todos archivo con cambio)
+
+-- para confirmar cambios
+   git commit -m "Se gurada archivo de notitas"
+   
