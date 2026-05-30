@@ -1,0 +1,137 @@
+LOGS
+-----------------------------------------------
+En Git, puedes mostrar el historial de commits en formato de tabla usando 
+git log con la opción --pretty=format: y especificando las columnas que quieras.
+Aquí tienes ejemplos prácticos:
+
+1. Tabla básica con hash, autor, fecha y mensaje
+Bash
+git log --pretty=format:"%h | %an | %ad | %s" --date=short
+
+Explicación de los formatos:
+
+%h → Hash abreviado del commit
+%an → Nombre del autor
+%ad → Fecha del commit (formato controlado por --date)
+%s → Mensaje del commit
+
+
+2. Tabla alineada con colores
+Bash
+git log --pretty=format:"%C(yellow)%h%Creset | %C(cyan)%an%Creset | %Cgreen%ad%Creset | %s" --date=short
+
+Esto añade colores para diferenciar columnas.
+
+3. Tabla con ancho fijo y límite de commits
+Bash
+git log --pretty=format:"%-10h | %-20an | %-12ad | %s" --date=short -n 10
+
+
+%-10h → Hash con ancho fijo de 10 caracteres
+%-20an → Autor con ancho fijo de 20 caracteres
+-n 10 → Muestra solo los últimos 10 commits
+
+
+Tip extra: Si quieres ver el log como una tabla con ramas y merges visualmente:
+Bash
+git log --graph --decorate --pretty=format:"%C(yellow)%h%Creset | %C(cyan)%an%Creset | %Cgreen%ad%Creset | %s" --date=short
+
+Esto dibuja un árbol ASCII de las ramas junto con la tabla.
+
+Si quieres, puedo prepararte un alias de Git para que siempre tengas este formato de tabla disponible con un solo comando.
+¿Quieres que te lo deje listo?
+si
+
+-- Perfecto CREAR UN ALIAS PARA EL COMANDO 
+Te voy a dejar un alias de Git para que puedas ver el log como tabla con colores y ramas con un solo comando, por ejemplo git logt.
+
+-- Crear el alias
+Ejecuta en tu terminal:
+Bash
+git config --global alias.logt 'log --graph --decorate --pretty=format:"%C(yellow)%h%Creset | %C(cyan)%an%Creset | %Cgreen%ad%Creset | %s" --date=short'
+
+
+2️⃣ Cómo usarlo
+Después de configurarlo, simplemente escribe:
+Bash
+git logt
+
+y verás algo así:
+* e3a1b2c | Juan Pérez     | 2025-12-09 | Corrige bug en login
+* 7f9d8e1 | María López    | 2025-12-08 | Agrega validación de email
+* 1a2b3c4 | Pedro Gómez    | 2025-12-07 | Actualiza README
+
+
+Explicación del alias
+
+--graph → Dibuja el árbol ASCII de ramas y merges.
+--decorate → Muestra nombres de ramas y etiquetas.
+%C(color) → Aplica colores a cada columna.
+%h → Hash abreviado.
+%an → Autor.
+%ad → Fecha.
+%s → Mensaje del commit.
+--date=short → Fecha en formato YYYY-MM-DD.
+
+
+Extra: Si quieres que la tabla tenga ancho fijo para que se vea más alineada, puedes usar este alias alternativo:
+Bash
+git config --global alias.logbranch 'log --graph --decorate --pretty=format:"%C(yellow)%-10h%Creset | %C(cyan)%-20an%Creset | %Cgreen%-12ad%Creset | %s" --date=short'
+git config --global alias.logbranch 'log --graph --decorate --pretty=format:"%C(yellow)%-10h%Creset | %C(red)%an%Creset | %Cgreen%ad%Creset | %s" --date=short'
+git config --global alias.logtbl 'log --pretty=format:"%C(yellow)%h%Creset | %C(cyan)%an%Creset | %Cgreen%ad%Creset | %s" --date=format:"%Y-%m-%d %H:%M:%S"'
+
+-- ¿como eliminar un alias?
+- Para eliminar un alias global, utiliza el siguiente comando:
+- git config --global --unset alias.nombre_del_alias
+git config --global --unset alias.logbranch
+git config --global --unset alias.logtbl
+
+-- Si el alias es local (es decir, solo se aplica a un repositorio específico), omite la opción --global:
+git config --unset alias.nombre_del_alias
+git config --unset alias.logtable
+
+Formato de fecha y hora
+Bash
+git log --pretty=format:"%C(yellow)%h%Creset | %C(cyan)%an%Creset | %Cgreen%ad%Creset | %s" --date=format:"%Y-%m-%d %H:%M:%S"
+
+
+ELIMINAR RAMAS LOCALES
+-----------------------------------------------
+git branch -d <nombre_rama_local>
+- FORSADA
+git branch -D <nombre_rama_local>
+git branch -D 
+
+CAMBIAR NOMBRE
+-----------------------------------------------
+git branch -m <nombre-antiguo> <nombre-nuevo>
+git branch -m fix/fecha-limite-resolucion fix/queja-manual-busqueda-solicitudes
+DESHACER UN MERGE SIN COMMIT
+-----------------------------------------------
+git merge --abort
+
+
+cambiaron el dominio de el repositorio de gitlab
+-- ver la the current remote URLs
+git remote -v
+origin  https://gitlab.funcionpublica.gob.mx/dgpit/siec/siec-backend.git (fetch)
+origin  https://gitlab.funcionpublica.gob.mx/dgpit/siec/siec-backend.git (push)
+
+-- cambiar la url por la nueva 
+git remote set-url origin <NEW_REMOTE_URL>
+git remote set-url origin https://gitlab.buengobierno.gob.mx/dgpit/siec/siec-backend.git
+
+
+-- cambiar el nombre de mis commits
+git config user.name "Jesus Guadalupe Del angel Izquierdo"
+-- 
+git config user.email "jesus.delangel@buengobierno.com.mx"
+
+-- clonar un repositorio por linea de comandos
+git clone https://github.com/linadorislgit/Notas_angular.git
+
+
+usar
+git logtbl
+git logbranch
+

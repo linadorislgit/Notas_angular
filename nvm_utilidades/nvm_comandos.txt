@@ -1,0 +1,121 @@
+
+-- NVM UTILITIES
+
+-- sitio de descarga del instalador
+https://www.nvmnode.com/guide/download.html
+-- me gusta mas esta url
+https://github.com/coreybutler/nvm-windows/releases
+
+-- SELECCIONAR LA VERSION 
+-- YO TENGO LA 1.1.11
+nvm -v
+1.1.11
+
+-- guia de instalacion
+https://www.nvmnode.com/guide/installation.html
+
+-- ver las version de node que tengo instaladas
+nvm list
+
+-- ver la lista versiones de node disponilbes para instalar
+
+-- en la pagina de node
+https://nodejs.org/es/about/previous-releases
+
+-- comando para ver las mas recientes disponibles 
+nvm list available
+
+-- installar una version de node de preferencia versiones LTS 
+v20.20.0 (Iron)
+nvm install 20.20.0
+-- salida de la consola
+Downloading node.js version 20.20.0 (64-bit)...
+Extracting node and npm...
+Complete
+npm v10.8.2 installed successfully.
+
+
+Installation complete. If you want to use this version, type
+
+nvm use 20.20.0
+
+--  comprobar versiones
+nvm list
+
+    20.20.0
+  * 18.20.8 (Currently using 64-bit executable)
+    16.15.1
+
+-- version de npm que tiene cada version
+npm -v
+10.8.2
+node version | npm version
+20.20.0      | 10.8.2
+18.20.8      | 10.8.2
+16.15.1      | 8.11.0
+
+-- cambiar de version
+nvm use 20.20.0
+nvm use 18.20.8
+nvm use 16.15.1
+
+
+
+verisones de angular
+{
+	-- version de node 18.20.8
+	-- ng version
+	Angular CLI: 17.3.17
+	Node: 18.20.8
+	Package Manager: npm 10.8.2
+	OS: win32 x64
+
+	Angular: undefined
+	...
+
+	Package                      Version
+	------------------------------------------------------
+	@angular-devkit/architect    0.1703.17
+	@angular-devkit/core         17.3.17
+	@angular-devkit/schematics   17.3.17
+	@angular/cli                 17.3.17
+	@schematics/angular          17.3.17
+	
+	-- version de node
+	-- ng version
+	ng version
+	Angular CLI       : 21.1.4
+	Node.js           : 20.20.0
+	Package Manager   : npm 10.8.2
+	Operating System  : win32 x64
+}
+
+-- instalar angular de manera local
+Entras en la carpeta de tu proyecto, la raíz, donde tienes el archivo package.json
+Instalas el Angular CLI
+npm install -D @angular/cli
+npm install -D @angular/cli@20
+
+
+-- global
+npm install -g @angular/cli
+
+-- NOTA: la instalacion de manera global se mantiene cambia con la version de node cuando cambias la version de node cambia la version de angular.
+
+-- borrar una version de Angular
+-- global
+npm uninstall -g @angular/cli 
+-- local
+npm uninstall -D @angular/cli
+-- ver el cache
+npm cache verify
+-- limpiar cache
+npm cache clean --force
+-- verificar cache limpio
+npm cache verify
+
+-- instalar la 21 de forma global
+npm install -g @angular/cli@21
+npm install -g @angular/cli@20
+-- validar la version de angular
+ng version
