@@ -1,0 +1,20 @@
+-- abrir terminal
+ctrl + shift + Ñ
+
+-- abrir git bash
+listar con flecha abajo junto al + y seleccionar git bash 
+
+-- ir a repositorio
+cd Notas_angular
+
+-- cambiar de rama
+git switch branch/Doris
+
+-- ver ramas locales
+git branch
+
+-- ver si hay cambios
+git fetch
+
+-- bajar ultimos cambios
+git pull
